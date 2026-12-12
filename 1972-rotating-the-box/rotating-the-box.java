@@ -2,7 +2,7 @@ class Solution {
     public char[][] rotateTheBox(char[][] box) {
       int m=box.length;
       int n=box[0].length;
-      char [][] arr=new char[n][m];
+      char [][]arr=new char[n][m];
       for(int i=0;i<m;i++){
         int empty=n-1;
         for(int j=n-1;j>=0;j--){
@@ -12,14 +12,14 @@ class Solution {
                 empty--;
             }
             else if(box[i][j]=='*'){
-                empty=j-1;
+                 empty=j-1;
             }
         }
-    }
-    for(int i=0;i<m;i++){
-        for(int j=0;j<n;j++){
+      }
+      for(int i=0;i<m;i++){
+         for(int j=0;j<n;j++){
             arr[j][m-i-1]=box[i][j];
-        }
-    }
-    return arr;
+         }
+      }
+      return arr;
     }}
