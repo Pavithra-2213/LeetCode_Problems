@@ -1,5 +1,5 @@
 class Solution {
-    void sum(int i,int []nums,int target,List<List<Integer>> ans,List<Integer> cm){
+    void check(int i,int [] nums,int target,List<List<Integer>> ans,List<Integer> cm){
         if(target==0){
             ans.add(new ArrayList<>(cm));
             return;
@@ -7,15 +7,15 @@ class Solution {
         if(i==nums.length)return;
         if(target>=nums[i]){
             cm.add(nums[i]);
-            sum(i,nums,target-nums[i],ans,cm);
+            check(i,nums,target-nums[i],ans,cm);
             cm.remove(cm.size()-1);
         }
-        sum(i+1,nums,target,ans,cm);
+        check(i+1,nums,target,ans,cm);
     }
     public List<List<Integer>> combinationSum(int[] nums, int target) {
-        List<List<Integer>> ans= new ArrayList<>();
+        List<List<Integer>> ans=new ArrayList<>();
         List<Integer> cm=new ArrayList<>();
-        sum(0,nums,target,ans,cm);
+        check(0,nums,target,ans,cm);
         return ans;
     }
 }
